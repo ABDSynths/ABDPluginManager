@@ -1,0 +1,14 @@
+build/
+build-*/
+build_*/
+WebUI/dist/
+node_modules/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

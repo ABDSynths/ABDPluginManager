@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" data-theme="d50-dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ABDSynths Plugin Manager</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="d50-dark">
+  <header class="pm-header">
+    <div class="pm-brand">
+      <div class="pm-logo-badge">ABD</div>
+      <div>
+        <h1>ABDSynths Plugin Manager</h1>
+        <div class="pm-status-row">
+          <span id="pm-net-badge" class="pm-pill pm-pill--neutral">Conectando...</span>
+          <span id="pm-source-url" class="pm-muted">ajabadia.es</span>
+        </div>
+      </div>
+    </div>
+    <div class="pm-actions">
+      <select id="pm-channel" class="pm-select" aria-label="Release channel">
+        <option value="prod">Prod</option>
+        <option value="beta">Beta</option>
+        <option value="alpha">Alpha</option>
+      </select>
+      <button id="btn-update-all" class="pm-btn pm-btn--accent" type="button" hidden>Actualizar todos</button>
+      <button id="btn-refresh" class="pm-btn" type="button">Refrescar</button>
+      <button id="btn-locale" class="pm-btn" type="button">EN</button>
+      <button id="btn-settings" class="pm-btn" type="button">Rutas</button>
+    </div>
+  </header>
+
+  <section id="pm-manager-banner" class="pm-banner" hidden></section>
+
+  <nav class="pm-toolbar">
+    <div class="pm-tabs" id="pm-tabs">
+      <button class="pm-tab is-active" data-filter="all" type="button">Todos</button>
+      <button class="pm-tab" data-filter="installed" type="button">Instalados</button>
+      <button class="pm-tab" data-filter="updates" type="button">Actualizaciones</button>
+      <button class="pm-tab" data-filter="synth" type="button">Sintetizadores</button>
+      <button class="pm-tab" data-filter="host" type="button">Workstation &amp; Modular</button>
+      <button class="pm-tab" data-filter="tool" type="button">Utilidades</button>
+    </div>
+    <div class="pm-search-wrap">
+      <input id="pm-search" class="pm-input" type="search" placeholder="Buscar plugin..." />
+    </div>
+  </nav>
+
+  <main id="pm-grid" class="pm-grid">
+    <div class="pm-empty">Cargando catálogo desde ajabadia.es...</div>
+  </main>
+
+  <div id="pm-toast" class="pm-toast" hidden></div>
+
+  <dialog id="pm-settings-modal" class="pm-modal">
+    <div class="pm-modal-head">
+      <h2 id="lbl-settings-title">Rutas de Instalación</h2>
+      <button id="btn-close-settings" class="pm-btn" type="button">Cerrar</button>
+    </div>
+    <div id="pm-settings-body" class="pm-modal-body"></div>
+    <div class="pm-modal-foot">
+      <button id="btn-save-settings" class="pm-btn pm-btn--accent" type="button">Guardar rutas</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

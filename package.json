@@ -1,0 +1,9 @@
+{
+  "name": "abd-plugin-manager",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:webui": "node scripts/build_webui.mjs"
+  }
+}
