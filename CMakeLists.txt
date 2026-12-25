@@ -59,6 +59,9 @@ if(WIN32)
         Source/ManagerBridge.cpp
         "${EMBED_CPP}"
     )
+    if(WIN32 AND EXISTS "${CMAKE_CURRENT_LIST_DIR}/Assets/icons/abdpluginmanager.rc")
+        target_sources(ABDPluginManager PRIVATE "${CMAKE_CURRENT_LIST_DIR}/Assets/icons/abdpluginmanager.rc")
+    endif()
     target_link_libraries(ABDPluginManager PRIVATE
         ABDPluginManagerCore
         ole32 oleaut32 shell32 user32 gdi32 shlwapi

@@ -64,6 +64,26 @@ constexpr const char* kInitBridgeJs = R"JS(
 
 } // namespace
 
+#ifdef _WIN32
+void applyWin32WindowIcon(HWND hwnd) noexcept
+{
+    if (hwnd == nullptr) return;
+    struct FindCtx { HICON bigIcon { nullptr }; HICON smallIcon { nullptr }; } ctx {};
+    EnumResourceNamesW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(14),
+        [](HMODULE hMod, LPCWSTR, LPWSTR lpName, LONG_PTR lParam) -> BOOL {
+            auto* c = reinterpret_cast<FindCtx*>(lParam);
+            c->bigIcon = static_cast<HICON>(LoadImageW(hMod, lpName, IMAGE_ICON,
+                GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), LR_DEFAULTCOLOR | LR_SHARED));
+            c->smallIcon = static_cast<HICON>(LoadImageW(hMod, lpName, IMAGE_ICON,
+                GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR | LR_SHARED));
+            return FALSE;
+        },
+        reinterpret_cast<LONG_PTR>(&ctx));
+    if (ctx.bigIcon != nullptr) SendMessageW(hwnd, WM_SETICON, ICON_BIG, reinterpret_cast<LPARAM>(ctx.bigIcon));
+    if (ctx.smallIcon != nullptr) SendMessageW(hwnd, WM_SETICON, ICON_SMALL, reinterpret_cast<LPARAM>(ctx.smallIcon));
+}
+#endif
+
 int runPluginManagerApp()
 {
 #ifdef _WIN32
@@ -73,6 +93,9 @@ int runPluginManagerApp()
 
     choc::ui::DesktopWindow window({ 90, 60, 1240, 820 });
     window.setWindowTitle("ABDSynths Plugin Manager");
+#ifdef _WIN32
+    applyWin32WindowIcon(static_cast<HWND>(window.getWindowHandle()));
+#endif
     window.setResizable(true);
     window.setMinimumSize(860, 560);
     window.windowClosed = [] { choc::messageloop::stop(); };
