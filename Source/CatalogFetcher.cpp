@@ -83,14 +83,14 @@ void hydrateLocalStagingAssets(nlohmann::json& item,
 
 nlohmann::json tryFetchRawCatalogIndex()
 {
-    const auto idxResp = httpGetText("https://raw.githubusercontent.com/ajabadia/ABDSynths-releases/main/manifests/catalog.json", 6000);
+    const auto idxResp = httpGetText("https://raw.githubusercontent.com/ABDSynths/ABDSynths-releases/main/manifests/catalog.json", 6000);
     if (!idxResp.ok) return {};
     try
     {
         const auto idx = nlohmann::json::parse(idxResp.body);
         const auto prods = jsonObj(idx, "products");
         if (prods.empty()) return {};
-        const auto base = jsonStr(idx, "manifestBaseUrl", "https://raw.githubusercontent.com/ajabadia/ABDSynths-releases/main/manifests");
+        const auto base = jsonStr(idx, "manifestBaseUrl", "https://raw.githubusercontent.com/ABDSynths/ABDSynths-releases/main/manifests");
         nlohmann::json out = { { "schemaVersion", "1.0.0" }, { "products", nlohmann::json::array() } };
         for (const auto& [pid, _] : prods.items())
         {

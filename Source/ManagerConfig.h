@@ -21,8 +21,8 @@ struct ManagerConfig
     std::vector<std::string> defaultFormats { "clap", "vst3", "standalone", "banks" };
     std::vector<std::string> catalogUrls {
         "https://ajabadia.es/api/plugins/catalog",
-        "https://ajabadia.github.io/ABDSynths-releases/manifests/catalog_full.json",
-        "https://raw.githubusercontent.com/ajabadia/ABDSynths-releases/main/manifests/catalog_full.json"
+        "https://abdsynths.github.io/ABDSynths-releases/manifests/catalog_full.json",
+        "https://raw.githubusercontent.com/ABDSynths/ABDSynths-releases/main/manifests/catalog_full.json"
     };
 };
 
